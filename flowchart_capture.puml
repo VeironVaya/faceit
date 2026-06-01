@@ -1,0 +1,27 @@
+@startuml
+
+title FaceIt - Capture and Input Flow
+
+start
+:Launch FaceIt app;
+:Show Home Screen;
+if (User taps Capture/Upload?) then (yes)
+  :Open Capture Screen;
+  if (User chooses Gallery?) then (yes)
+    :Launch gallery picker;
+    :User selects image;
+  else (no)
+    if (User chooses Camera?) then (yes)
+      :Launch camera capture;
+      :Take photo and save URI;
+    endif
+  endif
+  :Load selected image;
+  :Decode bitmap from URI;
+  :Rotate image by EXIF orientation if needed;
+  :Scale image to 512x512;
+  :Store bitmap in ViewModel.originalBitmap;
+endif
+stop
+
+@enduml

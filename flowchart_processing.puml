@@ -1,0 +1,24 @@
+@startuml
+
+title FaceIt - Processing Flow
+
+start
+:Navigate to Processing Screen;
+:Display progress animation;
+fork
+  :Show progress animation;
+fork again
+  :Run image processing on Dispatchers.Default;
+  :Convert original to grayscale;
+  :Apply 3x3 blur to grayscale;
+  :Compute anomaly mask by difference;
+  :Apply morphology opening (dilation then erosion);
+  :Compute anomaly score (% white mask pixels);
+  :Blend red overlay onto original based on mask;
+  :Save processed images in ViewModel;
+end fork
+:Processing complete;
+:Navigate to Result Screen;
+stop
+
+@enduml

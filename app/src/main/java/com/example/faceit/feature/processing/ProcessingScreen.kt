@@ -79,7 +79,7 @@ fun ProcessingScreen(
                     )
 
                 val thresholdBitmap =
-                    ImageProcessor.morphologyOpening(
+                    ImageProcessor.morphologyClosing(
                         rawThresholdBitmap
                     )
 

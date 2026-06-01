@@ -1,0 +1,3 @@
+!include flowchart_capture.puml
+!include flowchart_processing.puml
+!include flowchart_result.puml

@@ -1,0 +1,16 @@
+@startuml
+
+title FaceIt - Result and Output Flow
+
+start
+:Display anomaly score and level;
+:Show buttons for view processing / download;
+if (User taps View Processing Results?) then (yes)
+  :Show processed images and overlay;
+endif
+if (User taps Download Results?) then (yes)
+  :Save original, grayscale, blur, threshold, overlay PNGs to Downloads/FaceIt;
+endif
+stop
+
+@enduml

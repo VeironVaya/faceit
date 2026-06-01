@@ -56,7 +56,7 @@ object ImageProcessor {
         return blurredBitmap
     }
 
-    fun morphologyOpening(bitmap: Bitmap): Bitmap {
+    fun morphologyClosing(bitmap: Bitmap): Bitmap {
 
         val dilatedBitmap =
             dilation(bitmap)
@@ -283,7 +283,7 @@ object ImageProcessor {
                     )
 
                 val value =
-                    if (difference > 20) {
+                    if (difference > 10) {
                         255
                     } else {
                         0
@@ -331,9 +331,9 @@ object ImageProcessor {
 
                     val redOverlay =
                         Color.argb(
-                            120,
-                            255,
+                            220,
                             0,
+                            255,
                             0
                         )
 
